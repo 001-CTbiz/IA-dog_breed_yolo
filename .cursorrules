@@ -1,0 +1,114 @@
+# Dog Breed Recognition with YOLOv8 - Cursor Rules
+
+## Contexto do Projeto
+- **Objetivo**: Classificação de raças de cães usando YOLOv8-CLS com Transfer Learning
+- **Dataset**: Stanford Dogs (120 raças, 20k+ imagens)
+- **Framework**: Ultralytics YOLOv8
+- **Target**: Exportação para mobile (iOS CoreML, Android ONNX/TorchScript)
+
+## Estrutura do Projeto
+```
+yolo/
+├── src/                    # Código fonte
+│   ├── prepare_dataset.py  # Preparação e split do dataset
+│   ├── train_cls.py        # Treinamento do modelo
+│   ├── infer.py           # Inferência em imagens
+│   └── export_mobile.py   # Exportação para mobile
+├── data/                  # Dataset organizado
+│   ├── train/            # Imagens de treino (por classe)
+│   ├── val/              # Imagens de validação
+│   └── test/             # Imagens de teste
+├── runs/                 # Resultados dos treinamentos
+├── exports/              # Modelos exportados
+└── requirements.txt      # Dependências
+```
+
+## Regras de Desenvolvimento
+
+### Python
+- Use Python 3.10-3.12 (evitar 3.13)
+- Sempre use virtual environment (.venv)
+- Mantenha imports organizados (stdlib, third-party, local)
+- Use type hints quando possível
+- Docstrings em português para funções principais
+
+### YOLOv8 Específico
+- Use `ultralytics>=8.2.0,<8.3.0` (evitar regressão 8.3.x)
+- Prefira `yolov8n-cls.pt` para mobile, `yolov8s-cls.pt` para acurácia
+- Sempre especifique `imgsz=224` para consistência mobile
+- Use `patience=10` para early stopping
+- Salve sempre `best.pt` weights
+
+### Dataset
+- Estrutura: uma pasta por classe em `data/train/`
+- Split padrão: 80% treino, 10% validação, 10% teste
+- Use seed=42 para reprodutibilidade
+- Validar número de imagens por classe antes do treino
+
+### Mobile Export
+- CoreML para iOS (.mlmodel)
+- ONNX para Android (.onnx)
+- TorchScript como alternativa Android (.torchscript)
+- Sempre teste exportação com `imgsz=224`
+
+### Error Handling
+- Capture exceções na validação final do YOLOv8
+- Mantenha weights salvos mesmo com erro de validação
+- Log detalhado para debugging
+- Verificação de caminhos antes de operações
+
+### Convenções de Código
+- Nomes de variáveis em inglês
+- Comentários e documentação em português
+- Use pathlib para manipulação de caminhos
+- argparse para CLI com descrições claras
+- Progress bars para operações longas
+
+### Performance
+- Use MPS (Apple Silicon) quando disponível
+- Batch size adequado para GPU/CPU
+- Monitor uso de memória durante treino
+- Cache de dataset quando possível
+
+### Testes
+- Dry-run mode para operações destrutivas
+- Validação de paths antes de execução
+- Teste de inferência após treinamento
+- Verificação de formatos de export
+
+## Sistema de Configuração
+- Arquivo `training_config.json` define cenários de treinamento
+- Cenários disponíveis: mvp_test, fast_test, balanced, high_accuracy, production
+- Use `src/config_loader.py` para gerenciar configurações
+- Permite comparação direta com resultados do Keras/TensorFlow
+
+## Comandos Principais
+```bash
+# Listar cenários disponíveis
+python -m src.config_loader --list
+
+# Ver detalhes de um cenário
+python -m src.config_loader --scenario balanced
+
+# Preparar dataset
+python -m src.prepare_dataset --data-root data --apply
+
+# Treinamento com cenário
+python -m src.train_cls --scenario balanced
+
+# Treinamento tradicional
+python -m src.train_cls --data-root data --model yolov8n-cls.pt --epochs 30
+
+# Inferência
+python -m src.infer --weights runs/classify/train*/weights/best.pt --image image.jpg
+
+# Export mobile
+python -m src.export_mobile --weights best.pt --formats coreml onnx torchscript
+```
+
+## AI Assistant Guidelines
+- Sempre verificar estrutura de diretórios antes de executar scripts
+- Sugerir dry-run antes de operações que movem arquivos
+- Explicar parâmetros do YOLOv8 quando relevante
+- Priorizar mobile-friendly configurations
+- Dar exemplos práticos de uso dos scripts

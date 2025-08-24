@@ -1,0 +1,33 @@
+# Core ML/DL dependencies
+ultralytics>=8.2.0,<8.3.0  # YOLOv8 - versão fixa para evitar regressão 8.3.x
+torch>=2.0.0               # PyTorch backend
+torchvision>=0.15.0        # Transformações de imagem
+Pillow>=9.0.0              # Processamento de imagens
+numpy>=1.21.0              # Operações numéricas
+
+# Data manipulation and utilities
+pandas>=1.5.0              # Análise de dados (opcional para logging)
+matplotlib>=3.5.0          # Visualização (opcional)
+seaborn>=0.11.0           # Plots (opcional)
+
+# Export formats
+onnx>=1.12.0              # ONNX export para Android
+onnxruntime>=1.12.0       # Runtime ONNX
+coremltools>=6.0          # CoreML export para iOS
+
+# Progress and CLI
+tqdm>=4.64.0              # Progress bars
+argparse                  # CLI (built-in, mas explícito)
+
+# Development tools (opcional)
+pytest>=7.0.0             # Testes
+black>=22.0.0             # Code formatting
+flake8>=5.0.0            # Linting
+
+# Optional: para análise de performance
+psutil>=5.9.0            # Monitor de sistema
+tensorboard>=2.10.0      # Visualização de treinamento (opcional)
+
+# Compatibility
+setuptools>=65.0.0       # Para compatibilidade
+wheel>=0.37.0           # Build tools

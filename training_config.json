@@ -1,0 +1,149 @@
+{
+  "training_config": {
+    "model": "yolov8n-cls.pt",
+    "batch": 32,
+    "imgsz": 224,
+    "epochs": 30,
+    "lr0": 0.01,
+    "expected_accuracy": 88.0,
+    "min_images_per_class": 10,
+    "max_images_per_class": 150,
+    "patience": 10,
+    "save_period": 5,
+    "project": "runs/classify",
+    "name": "train",
+    "description": "Configuração balanceada - equilíbrio entre velocidade e acurácia"
+  },
+  "scenarios": {
+    "mvp_test": {
+      "description": "MVP mínimo para desenvolvimento e testes rápidos",
+      "model": "yolov8n-cls.pt",
+      "batch": 16,
+      "imgsz": 128,
+      "epochs": 5,
+      "lr0": 0.01,
+      "expected_accuracy": 70.0,
+      "min_images_per_class": 2,
+      "max_images_per_class": 5,
+      "patience": 3,
+      "save_period": 1,
+      "project": "runs/classify",
+      "name": "mvp_test",
+      "export_formats": ["onnx"],
+      "notes": "Para validação rápida do pipeline"
+    },
+    "fast_test": {
+      "description": "Teste rápido para desenvolvimento com dados reduzidos",
+      "model": "yolov8n-cls.pt",
+      "batch": 16,
+      "imgsz": 128,
+      "epochs": 15,
+      "lr0": 0.01,
+      "expected_accuracy": 75.0,
+      "min_images_per_class": 5,
+      "max_images_per_class": 50,
+      "patience": 5,
+      "save_period": 3,
+      "project": "runs/classify",
+      "name": "fast_test",
+      "export_formats": ["onnx", "coreml"],
+      "notes": "Desenvolvimento e debug rápido"
+    },
+    "balanced": {
+      "description": "Configuração equilibrada - boa acurácia com tempo razoável",
+      "model": "yolov8n-cls.pt",
+      "batch": 32,
+      "imgsz": 224,
+      "epochs": 30,
+      "lr0": 0.01,
+      "expected_accuracy": 88.0,
+      "min_images_per_class": 10,
+      "max_images_per_class": 150,
+      "patience": 10,
+      "save_period": 5,
+      "project": "runs/classify",
+      "name": "balanced",
+      "export_formats": ["coreml", "onnx", "torchscript"],
+      "notes": "Recomendado para produção mobile"
+    },
+    "high_accuracy": {
+      "description": "Máxima acurácia usando modelo maior (mais tempo de treinamento)",
+      "model": "yolov8s-cls.pt",
+      "batch": 32,
+      "imgsz": 224,
+      "epochs": 50,
+      "lr0": 0.005,
+      "expected_accuracy": 92.0,
+      "min_images_per_class": 15,
+      "max_images_per_class": 200,
+      "patience": 15,
+      "save_period": 5,
+      "project": "runs/classify",
+      "name": "high_accuracy",
+      "export_formats": ["coreml", "onnx", "torchscript"],
+      "notes": "Para aplicações que priorizam acurácia sobre velocidade"
+    },
+    "production": {
+      "description": "Configuração para produção com dataset completo",
+      "model": "yolov8m-cls.pt",
+      "batch": 64,
+      "imgsz": 224,
+      "epochs": 100,
+      "lr0": 0.005,
+      "expected_accuracy": 95.0,
+      "min_images_per_class": 20,
+      "max_images_per_class": 300,
+      "patience": 20,
+      "save_period": 10,
+      "project": "runs/classify",
+      "name": "production",
+      "export_formats": ["coreml", "onnx", "torchscript"],
+      "notes": "Dataset completo, máxima performance"
+    }
+  },
+  "data_paths": {
+    "train_dir": "data/train",
+    "val_dir": "data/val",
+    "test_dir": "data/test",
+    "splits": {
+      "train": 0.8,
+      "val": 0.1,
+      "test": 0.1
+    }
+  },
+  "hardware": {
+    "device": "auto",
+    "workers": 4,
+    "cache": false,
+    "amp": true,
+    "notes": "device: auto detecta MPS (Apple Silicon), CUDA ou CPU automaticamente"
+  },
+  "export_config": {
+    "default_formats": ["coreml", "onnx"],
+    "imgsz": 224,
+    "optimize": true,
+    "half": false,
+    "int8": false,
+    "dynamic": false,
+    "simplify": true,
+    "opset": 12,
+    "workspace": 4,
+    "nms": false,
+    "batch": 1
+  },
+  "comparison_notes": {
+    "keras_vs_yolo": {
+      "learning_rate": "YOLOv8 usa lr0 (inicial) com scheduler automático vs LR fixo no Keras",
+      "model_complexity": "yolov8n < yolov8s < yolov8m vs DogBreedCNN/SimpleDogBreedCNN",
+      "data_augmentation": "YOLOv8 inclui augmentation automático vs manual no Keras",
+      "early_stopping": "patience funciona similar em ambos",
+      "mobile_export": "YOLOv8 export nativo vs conversão manual no Keras/TensorFlow"
+    }
+  },
+  "recommended_scenarios": {
+    "development": "mvp_test ou fast_test",
+    "validation": "balanced",
+    "production": "high_accuracy ou production",
+    "mobile_first": "balanced com export para coreml/onnx"
+  }
+}

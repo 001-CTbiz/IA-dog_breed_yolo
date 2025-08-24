@@ -1,0 +1,133 @@
+# Dataset configuration for Stanford Dogs
+# Generated automatically for YOLOv8 export
+
+# Dataset paths
+path: data  # relative to current working directory
+train: train
+val: val
+test: test
+
+# Number of classes
+nc: 119
+
+# Class names (cleaned from Stanford Dogs)
+names:
+  0: Affenpinscher
+  1: Afghan_hound
+  2: African_hunting_dog
+  3: Airedale
+  4: American_staffordshire_terrier
+  5: Appenzeller
+  6: Australian_terrier
+  7: Basenji
+  8: Basset
+  9: Beagle
+  10: Bedlington_terrier
+  11: Bernese_mountain_dog
+  12: Black_and_tan_coonhound
+  13: Blenheim_spaniel
+  14: Bloodhound
+  15: Bluetick
+  16: Border_collie
+  17: Border_terrier
+  18: Borzoi
+  19: Boston_bull
+  20: Bouvier_des_flandres
+  21: Boxer
+  22: Brabancon_griffon
+  23: Briard
+  24: Brittany_spaniel
+  25: Bull_mastiff
+  26: Cairn
+  27: Cardigan
+  28: Chesapeake_bay_retriever
+  29: Chow
+  30: Clumber
+  31: Cocker_spaniel
+  32: Collie
+  33: Curly_coated_retriever
+  34: Dandie_dinmont
+  35: Dhole
+  36: Dingo
+  37: Doberman
+  38: English_foxhound
+  39: English_setter
+  40: English_springer
+  41: Entlebucher
+  42: Eskimo_dog
+  43: Flat_coated_retriever
+  44: French_bulldog
+  45: German_shepherd
+  46: German_short_haired_pointer
+  47: Giant_schnauzer
+  48: Golden_retriever
+  49: Gordon_setter
+  50: Great_dane
+  51: Great_pyrenees
+  52: Greater_swiss_mountain_dog
+  53: Groenendael
+  54: Ibizan_hound
+  55: Irish_setter
+  56: Irish_terrier
+  57: Irish_water_spaniel
+  58: Irish_wolfhound
+  59: Italian_greyhound
+  60: Japanese_spaniel
+  61: Keeshond
+  62: Kelpie
+  63: Kerry_blue_terrier
+  64: Komondor
+  65: Kuvasz
+  66: Labrador_retriever
+  67: Lakeland_terrier
+  68: Leonberg
+  69: Lhasa
+  70: Malamute
+  71: Malinois
+  72: Maltese_dog
+  73: Mexican_hairless
+  74: Miniature_pinscher
+  75: Miniature_poodle
+  76: Miniature_schnauzer
+  77: Newfoundland
+  78: Norfolk_terrier
+  79: Norwegian_elkhound
+  80: Norwich_terrier
+  81: Old_english_sheepdog
+  82: Otterhound
+  83: Papillon
+  84: Pekinese
+  85: Pembroke
+  86: Pomeranian
+  87: Pug
+  88: Redbone
+  89: Rhodesian_ridgeback
+  90: Rottweiler
+  91: Saint_bernard
+  92: Saluki
+  93: Samoyed
+  94: Schipperke
+  95: Scotch_terrier
+  96: Scottish_deerhound
+  97: Sealyham_terrier
+  98: Shetland_sheepdog
+  99: Shih_tzu
+  100: Siberian_husky
+  101: Silky_terrier
+  102: Soft_coated_wheaten_terrier
+  103: Staffordshire_bullterrier
+  104: Standard_poodle
+  105: Standard_schnauzer
+  106: Sussex_spaniel
+  107: Tibetan_mastiff
+  108: Tibetan_terrier
+  109: Toy_poodle
+  110: Toy_terrier
+  111: Vizsla
+  112: Walker_hound
+  113: Weimaraner
+  114: Welsh_springer_spaniel
+  115: West_highland_white_terrier
+  116: Whippet
+  117: Wire_haired_fox_terrier
+  118: Yorkshire_terrier

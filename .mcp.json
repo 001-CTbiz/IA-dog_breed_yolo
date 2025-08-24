@@ -1,0 +1,47 @@
+{
+  "mcpServers": {
+    "yolo-dog-breed": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem", "/Users/ceogrouppra/projects/IA/IA-dog_breed/deepLearning/yolo"],
+      "env": {
+        "NODE_ENV": "development"
+      }
+    }
+  },
+  "projectInfo": {
+    "name": "Dog Breed Recognition with YOLOv8",
+    "description": "Projeto para treinar um modelo de classificação de raças de cães usando YOLOv8-CLS com Transfer Learning e exportação para mobile (CoreML/ONNX/TorchScript)",
+    "version": "1.0.0",
+    "type": "machine-learning",
+    "framework": "ultralytics-yolov8",
+    "dataset": "Stanford Dogs (120 raças, 20k+ imagens)",
+    "targetPlatforms": ["iOS (CoreML)", "Android (ONNX/TorchScript)"],
+    "structure": {
+      "src/": "Código fonte principal",
+      "data/": "Dataset organizado (train/val/test)",
+      "runs/": "Resultados dos treinamentos",
+      "exports/": "Modelos exportados para mobile",
+      "requirements.txt": "Dependências Python"
+    }
+  },
+  "development": {
+    "pythonVersion": "3.10-3.12",
+    "virtualEnv": ".venv",
+    "mainScripts": {
+      "prepare_dataset": "src.prepare_dataset",
+      "train_cls": "src.train_cls", 
+      "infer": "src.infer",
+      "export_mobile": "src.export_mobile"
+    },
+    "modelTypes": {
+      "light": "yolov8n-cls.pt (melhor para mobile)",
+      "accurate": "yolov8s-cls.pt (melhor acurácia)"
+    }
+  },
+  "dataflow": {
+    "input": "Imagens de cães organizadas por raça",
+    "processing": "Transfer Learning com YOLOv8 Classification",
+    "output": "Modelo classificador exportado para mobile",
+    "splits": "80% treino, 10% validação, 10% teste"
+  }
+}

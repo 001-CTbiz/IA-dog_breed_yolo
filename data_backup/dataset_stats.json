@@ -1,0 +1,15 @@
+{
+  "total_classes": 120,
+  "splits": {
+    "train": 14343,
+    "val": 2998,
+    "test": 2998
+  },
+  "config": {
+    "val_split": 0.15,
+    "test_split": 0.15,
+    "seed": 42,
+    "max_images_per_class": null,
+    "min_images_per_class": 10
+  }
+}
